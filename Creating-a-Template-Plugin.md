@@ -103,7 +103,7 @@ The last thing you need is a JSON file inside your plugin folder that tells Prox
 * `plugins.CreatorName.templates` -- Just replace CreatorName with the name of your plugin folder, ex: `MrTeferi`. This part tells Proxyshop where your templates module is located.
 * `TemplateNameTemplate` -- The name of this template's class in your `templates.py` module, ex: `MysticalArchiveTemplate`
 
-##Packaging Your Plugin
+## Packaging Your Plugin
 Now that your plugin is complete, you can package your files in a zip and share it with others!
 Here's how to structure your zip file:
 ```
