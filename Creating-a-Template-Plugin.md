@@ -85,7 +85,7 @@ My Kaldheim template doesn't have legendary crowns, it doesn't have name and typ
 The code at the top of the file are your imports, you won't need to edit this part this just makes all the functionality of Proxyshop accessible. If you are an advanced user and want to build in your own module such as your own "helpers.py" script in your plugin folder, you can add:
 `import plugins.MyName.MyModuleName as ModuleAlias`
 
-##Template Class Map
+## Template Class Map
 The last thing you need is a JSON file inside your plugin folder that tells Proxyshop how to load in your templates. This is the easy part, In your text editor, create a file called `template_map.json`, copy the following code:
 ```json
 {
