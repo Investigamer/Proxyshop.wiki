@@ -60,7 +60,7 @@ Lets talk about the structure of your code:
 ```python
 layout.oracle_text = format_text.strip_reminder_text(layout.oracle_text)
 ```
-* OPTIONAL: `enable_frame_layers` -- This function enables the layers that contain the imagery of the card fraame, such as the pinlines, the twins (name and title boxes), and the background. If you don't include this function, it will just enable the layers for your super template (NormalTemplate in this case). You only need this if your PSD is structured differently than the super template. Ket's take my Kaldheim template for example:
+* OPTIONAL: `enable_frame_layers` -- This function enables the layers that contain the imagery of the card frame, such as the pinlines, the twins (name and title boxes), and the background. If you don't include this function, it will just enable the layers for your super template (NormalTemplate in this case). You only need this if your PSD is structured differently than the super template. Let's take my Kaldheim template for example:
 ```python
 def enable_frame_layers (self):
 
@@ -80,7 +80,7 @@ def enable_frame_layers (self):
     if self.layout.type_line.find("Vehicle") >= 0: psd.getLayer("Vehicle", pinlines).visible = True
     else: psd.getLayer(self.layout.pinlines, pinlines).visible = True
 ```
-My Kaldheim template doesn't have legendary crowns, it doesn't have name and type boxes, it doesn't have compainion or nyx layers, so I omitted that stuff. Generally you can copy the code from enable_frame_layers on the NormalTemplate (proxyshop/templates.py) and just remove the stuff that you don't need.
+My Kaldheim template doesn't have legendary crowns, it doesn't have name and type boxes, it doesn't have companion or nyx layers, so I omitted that stuff. Generally you can copy the code from enable_frame_layers on the NormalTemplate (proxyshop/templates.py) and just remove the stuff that you don't need.
 
 The code at the top of the file are your imports, you won't need to edit this part this just makes all the functionality of Proxyshop accessible. If you are an advanced user and want to build in your own module such as your own "helpers.py" script in your plugin folder, you can add:
 `import plugins.MyName.MyModuleName as ModuleAlias`
