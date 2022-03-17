@@ -32,7 +32,7 @@ class <Name>Template (temp.NormalTemplate):
      * Created by <Your Name>
     """
     def template_file_name (self):
-        return "<Your Name>/sketch"
+        return "<Your Name>/<filename>"
     
     def template_suffix (self):
         return "<Subname>"
