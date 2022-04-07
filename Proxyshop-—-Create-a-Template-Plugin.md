@@ -90,15 +90,14 @@ The last thing you need is a JSON file inside your plugin folder that tells Prox
 ```json
 {
 	"normal": {
-		"TemplateName": ["plugins.CreatorName.templates", "TemplateNameTemplate"],
-                "AnotherName": ["plugins.CreatorName.templates", "AnotherNameTemplate"]
+		"Template Name": "TemplateClass",
+                "Another Name": "AnotherTemplateClass"
 	},
 }
 ```
 * `normal` -- This is the card type, in most cases you'll probably be making normal cards. Some cards have unique card types that Proxyshop needs to do extra lifting for, this first section maps these templates to the normal type. Other types include saga, planeswalker, mdfc-front, mdfc-back, transform-front, transform-back, leveler, mutate, adventure, etc. You can add another block after the last comma, and structure it the same way but replace this with a different card type and build in templates for that type.
 * `TemplateName` -- The name of your template that will be displayed in the launcher and used in the config file, example: `MysticalArchive`
-* `plugins.CreatorName.templates` -- Just replace CreatorName with the name of your plugin folder, ex: `MrTeferi`. This part tells Proxyshop where your templates module is located.
-* `TemplateNameTemplate` -- The name of this template's class in your `templates.py` module, ex: `MysticalArchiveTemplate`
+* `TemplateClass` -- The name of this template's class in your `templates.py` module, ex: `MysticalArchiveTemplate`
 
 ## Packaging Your Plugin
 Now that your plugin is complete, you can package your files in a zip and share it with others!
