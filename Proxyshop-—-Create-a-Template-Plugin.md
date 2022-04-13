@@ -106,7 +106,7 @@ Here's how to structure your zip file:
 /templates/CreatorName/
 ---------- my-template.psd
 ---------- my-other-template.psd
-/plugins/CreatorName/
+/proxyshop/plugins/CreatorName/
 ---------- template_map.json
 ---------- templates.py
 ---------- README.txt [OPTIONAL]
