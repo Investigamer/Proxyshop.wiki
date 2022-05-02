@@ -17,13 +17,13 @@ Let's create the code for your template! In your text editor of choice, create a
 """
 import os
 import proxyshop.frame_logic as frame_logic
-import proxyshop.format_text as format_text
 import proxyshop.text_layers as txt_layers
-import proxyshop.templates as temp
-import proxyshop.constants as con
-import proxyshop.settings as cfg
+from proxyshop import format_text, gui
+from proxyshop.constants import con
+from proxyshop.settings import cfg
 import proxyshop.helpers as psd
-import photoshop.api as ps
+from photoshop import api as ps
+console = gui.console_handler
 app = ps.Application()
 
 class <Name>Template (temp.NormalTemplate):
