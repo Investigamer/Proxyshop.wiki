@@ -21,7 +21,7 @@ from proxyshop import format_text, gui
 from proxyshop.constants import con
 from proxyshop.settings import cfg
 import proxyshop.helpers as psd
-from photoshop import api as ps
+import photoshop.api as ps
 console = gui.console_handler
 app = ps.Application()
 
