@@ -1,6 +1,5 @@
 # Template Plugins
-**Here you can find a list of plugins made for Proxyshop by other creators.**
-_Last updated 5/7/2022_
+**Here you can find a list of plugins made for Proxyshop by other creators.** _Last updated 5/7/2022_
 ***
 ### Warpdandy
 [Plugin Folder](https://github.com/myojin223/Proxyshopplugin) - [PSD Files](https://drive.google.com/drive/folders/19SA5HqUi3z_bfPPQNjhrPoQALpSxszR0)
