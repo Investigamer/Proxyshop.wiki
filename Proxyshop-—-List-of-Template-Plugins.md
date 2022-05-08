@@ -8,3 +8,7 @@
 ### MAGRIM
 [Plugin Folder](https://github.com/weissrafael/ProxyShopPlugins) - [PSD Files](https://drive.google.com/drive/folders/1yYFqs_X0ynCkTSMntutLh7wNrt0Ky9Cs)
 **Templates**: Minimalist, Kaldheim Textless, Classic Textless, Normal Classic Borderless, Phyrexian (with Phyrexian Font)
+
+### Preshtildeath
+[Plugin Folder](https://github.com/preshtildeath/fullart-modular-template) - [PSD Files](https://drive.google.com/file/d/1cRMMbDceltGb8g2oMiJJ-TIQoIh5csow/view)
+**Templates**: Full Art Modular
