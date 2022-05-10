@@ -37,7 +37,7 @@ class <Name>Template (temp.NormalTemplate):
         return "<Subname>"
     
     # OPTIONAL
-    def __init__ (self, layout, file):
+    def __init__ (self, layout):
         # DO STUFF
         super().__init__(layout, file)
     
