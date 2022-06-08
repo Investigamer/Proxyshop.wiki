@@ -98,6 +98,31 @@ The last thing you need is a JSON file inside your plugin folder that tells Prox
 * `TemplateName` -- The name of your template that will be displayed in the launcher and used in the config file, example: `Mystical Archive`
 * `TemplateClass` -- The name of this template's class in your `templates.py` module, ex: `MysticalArchiveTemplate`
 
+## Update Manifest
+You may wish to integrate your plugin with the Proxyshop Updater feature so users can download new versions of your template files when they become available. In order to do this just create a file called `manifest.json` inside your plugin directory. The structure of this file should look something like this:
+```json
+{
+  "Normal": {
+    "Silvan Extended": {
+      "file": "extended.psd",
+      "id": "12qSjPe7W5obNWGz0H828rR8rSn9O2Kby"
+    }
+  },
+  "MDFC": {
+    "Silvan Extended Front": {
+      "file": "extended-mdfc-front.psd",
+      "id": "1ALesKmMQ_1icVr5gF4nsaVFsHsmdemar"
+    },
+    "Silvan Extended Back": {
+      "file": "extended-mdfc-back.psd",
+      "id": "1XTuL2i2eFXxIy1kuoagbX6m6xQVVRd0j"
+    }
+  }
+}
+```
+This is the SilvanMTG plugin manifest. As you can see the structure goes Card Type > Plugin Name > file: file-name.psd, id: google-drive-file-ID.
+Most plugin creators choose to host their PSD files on google drive because they can be rather large and Google Drive offers a good amount of space for free, and very low rates on additional storage. To grab the ID right click one of your PSD files, hit share, copy the long ID string in the middle of the link and paste it in the id field on your JSON.
+
 ## Packaging Your Plugin
 Now that your plugin is complete, you can package your files in a zip and share it with others!
 Here's how to structure your zip file:
@@ -108,6 +133,7 @@ Here's how to structure your zip file:
 /proxyshop/plugins/CreatorName/
 ---------- template_map.json
 ---------- templates.py
+---------- manifest.json [OPTIONAL]
 ---------- README.txt [OPTIONAL]
 ```
 Feel free to include a readme explaining your templates, or any additional functionality you might build in!
