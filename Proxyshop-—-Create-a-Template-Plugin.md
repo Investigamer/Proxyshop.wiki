@@ -30,11 +30,8 @@ class <Name>Template (temp.NormalTemplate):
      * Notes about my template here
      * Created by <Your Name>
     """
-    def template_file_name (self):
-        return "<Your Name>/<filename>"
-    
-    def template_suffix (self):
-        return "<Subname>"
+    template_file_name = "<Your Name>/<filename>"
+    template_suffix = "<Suffix>"
     
     # OPTIONAL
     def __init__ (self, layout):
@@ -49,12 +46,11 @@ class <Name>Template (temp.NormalTemplate):
 
 * `<Your Name>` - Replace this with your creator name
 * `<Name>` - The name identifying your template, example: MysticalArchive
-* `<Subname>` - The suffix that will be placed inside parenthesis at the end of cards rendered with this template, example: `Mystical Tutor (Mystical Archive).png`
+* `<filename>` - The filename of your psd template, example: mystical-archive.psd
+* `<Suffix>` - The suffix that will be placed inside parenthesis at the end of cards rendered with this template, example: `Mystical Tutor (Mystical Archive).png`
 
 Lets talk about the structure of your code:
 * `class TemplateName (SuperTemplate):` -- This is your templates class name, ex: MysticalArchiveTemplate. In parenthesis is the super template. Your template can adopt the features of another template, in most cases this will be temp.NormalTemplate. If your PSD is structured identically to the NormalTemplate (normal.psd) you won't have to write any special code at all! If you are making a highly customized template with a lot of special code, you might instead use temp.BaseTemplate which only provides the most basic functionality.
-* `def template_file_name (self):` -- This defines the filename of your PSD file, ex: MrTeferi/sketch. The first part is your creator folder / the second part is the filename (minus `.psd`).
-* `def template_suffix (self):` -- The suffix that will be placed inside parenthesis at the end of cards rendered with this template, `Mystical Archive` for example will result in: `Card Name (Mystical Archive).png`
 * OPTIONAL: `__init__` -- This function will execute before anything else in your template code (when the class initializes). This is where you will want to alter any of your layout data, for example if you wanted to force your template to remove reminder text you might add:
 ```python
 layout.oracle_text = format_text.strip_reminder_text(layout.oracle_text)
