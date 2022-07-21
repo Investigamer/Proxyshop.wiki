@@ -17,6 +17,7 @@ Let's create the code for your template! In your text editor of choice, create a
 """
 import os
 import proxyshop.text_layers as txt_layers
+from proxyshop import templates as temp
 from proxyshop import format_text, gui
 from proxyshop.constants import con
 from proxyshop.settings import cfg
