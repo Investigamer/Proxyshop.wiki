@@ -119,16 +119,16 @@ class KaldheimTemplate (temp.NormalTemplate):
     @cached_property
     def pt_layer(self) -> Optional[ArtLayer]:
         if "Vehicle" in self.layout.type_line:
-            return psd.getLayer("Vehicle", con.layers['PT_BOX'])
-        return psd.getLayer(self.twins, con.layers['PT_BOX'])
+            return psd.getLayer("Vehicle", con.layers.PT_BOX)
+        return psd.getLayer(self.twins, con.layers.PT_BOX)
 
     @cached_property
     def pinlines_layer(self) -> Optional[ArtLayer]:
         if self.is_land:
-            return psd.getLayer(self.pinlines, con.layers['LAND_PINLINES_TEXTBOX'])
+            return psd.getLayer(self.pinlines, con.layers.LAND_PINLINES_TEXTBOX)
         if "Vehicle" in self.layout.type_line:
-            return psd.getLayer("Vehicle", con.layers['PINLINES_TEXTBOX'])
-        return psd.getLayer(self.pinlines, con.layers['PINLINES_TEXTBOX'])
+            return psd.getLayer("Vehicle", con.layers.PINLINES_TEXTBOX)
+        return psd.getLayer(self.pinlines, con.layers.PINLINES_TEXTBOX)
 ```
 My Kaldheim template doesn't have legendary crowns, so `is_legendary` is disabled, it doesn't support Nyx backgrounds so `is_nyx` is disabled. During `__init__` I forced remove_reminder to be enabled because reminder text is typically not printed on showcase frames. The `background_layer` and `twins_layer` properties return none because the Kaldheim template doesn't have seperate background or title/type bars. I've made adjustments to the `pt_layer` and `pinlines_layer` properties to support layers for vehicle cards. Most of the modifications I made were doable by just changing properties of the template! How easy is that? 
 
