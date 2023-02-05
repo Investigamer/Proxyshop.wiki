@@ -19,15 +19,13 @@ import os
 from functools import cached_property
 
 import proxyshop.text_layers as text_classes
+from proxyshop.__console__ import console
 from proxyshop import templates as temp
-from proxyshop import format_text, gui
+from proxyshop import format_text as ft
 from proxyshop.constants import con
 from proxyshop.settings import cfg
 import proxyshop.helpers as psd
 
-import photoshop.api as ps
-console = gui.console_handler
-app = ps.Application()
 
 class <TemplateName> (temp.NormalTemplate):
     """
@@ -96,10 +94,6 @@ class KaldheimTemplate (temp.NormalTemplate):
     template_file_name = "MrTeferi/kaldheim"
     template_suffix = "Kaldheim"
 
-    def __init__(self, layout):
-        cfg.remove_reminder = True
-        super().__init__(layout)
-
     @property
     def is_nyx(self) -> bool:
         return False
@@ -130,7 +124,7 @@ class KaldheimTemplate (temp.NormalTemplate):
             return psd.getLayer("Vehicle", con.layers.PINLINES_TEXTBOX)
         return psd.getLayer(self.pinlines, con.layers.PINLINES_TEXTBOX)
 ```
-My Kaldheim template doesn't have legendary crowns, so `is_legendary` is disabled, it doesn't support Nyx backgrounds so `is_nyx` is disabled. During `__init__` I forced remove_reminder to be enabled because reminder text is typically not printed on showcase frames. The `background_layer` and `twins_layer` properties return none because the Kaldheim template doesn't have seperate background or title/type bars. I've made adjustments to the `pt_layer` and `pinlines_layer` properties to support layers for vehicle cards. Most of the modifications I made were doable by just changing properties of the template! How easy is that? 
+My Kaldheim template doesn't have legendary crowns, so `is_legendary` is disabled, it doesn't support Nyx backgrounds so `is_nyx` is disabled. The `background_layer` and `twins_layer` properties return none because the Kaldheim template doesn't have seperate background or title/type bars. I've made adjustments to the `pt_layer` and `pinlines_layer` properties to support layers for vehicle cards. Most of the modifications I made were doable by just changing properties of the template! How easy is that? 
 
 ## Template Class Map
 The last thing you need is a JSON file inside your plugin folder that tells Proxyshop how to load in your templates. This is the easy part, In your text editor, create a file called `template_map.json`, copy the following code:
