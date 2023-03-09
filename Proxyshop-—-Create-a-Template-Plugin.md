@@ -162,7 +162,7 @@ You may wish to integrate your plugin with the Proxyshop Updater feature so user
   }
 }
 ```
-This is the SilvanMTG plugin manifest. As you can see the structure goes Card Type > Plugin Name > file: file-name.psd, id: google-drive-file-ID.
+This is the SilvanMTG plugin manifest. As you can see the structure goes Card Type > Template Name > file: file-name.psd, id: google-drive-file-ID.
 Most plugin creators choose to host their PSD files on google drive because they can be rather large and Google Drive offers a good amount of space for free, and very low rates on additional storage. To grab the ID right click one of your PSD files, hit share, copy the long ID string in the middle of the link and paste it in the id field on your JSON.
 
 ## Packaging Your Plugin
