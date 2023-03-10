@@ -5,7 +5,7 @@ Proxyshop was largely inspired by the original [Autoproxy tool by Chilli-Axe](ht
 |**Dependency** |**Recommended**|**Supported**  |**Unconfirmed**|**Unsupported**|
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | **Photoshop** | **CC 2022+**   | CC 2015-2023  | CS5, CS6      | Pre CS5       |
-| **Python**    | **3.10**       | 3.8+          | 3.0-3.8       | 2.X           |
+| **Python**    | **3.10**       | 3.8+          | 3.0-3.7       | 2.X           |
 
 ## How does it work?
 * Proxyshop accepts art images that are named according to a card's name, for example: "Damnation.png"
