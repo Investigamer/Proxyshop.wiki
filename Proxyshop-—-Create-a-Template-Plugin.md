@@ -32,7 +32,6 @@ class <TemplateName> (temp.NormalTemplate):
      * Notes about my template here
      * Created by <YourName>
     """
-    template_file_name = "<YourName>/<Filename>"
     template_suffix = "<Suffix>"
 
     # OPTIONAL
@@ -71,7 +70,6 @@ class <TemplateName> (temp.NormalTemplate):
 
 * `<YourName>` - Replace this with your creator name
 * `<TemplateName>` - The name identifying your template, example: MysticalArchiveTemplate
-* `<Filename>` - The filename of your psd template, example: mystical-archive.psd
 * `<Suffix>` - The suffix that will be placed inside parenthesis at the end of cards rendered with this template, example: `Mystical Tutor (Mystical Archive).png`
 
 Lets talk about the structure of your code:
@@ -91,7 +89,6 @@ class KaldheimTemplate (temp.NormalTemplate):
     Kaldheim viking legendary showcase.
     Original Template by FeuerAmeise
     """
-    template_file_name = "MrTeferi/kaldheim"
     template_suffix = "Kaldheim"
 
     @property
@@ -126,58 +123,45 @@ class KaldheimTemplate (temp.NormalTemplate):
 ```
 My Kaldheim template doesn't have legendary crowns, so `is_legendary` is disabled, it doesn't support Nyx backgrounds so `is_nyx` is disabled. The `background_layer` and `twins_layer` properties return none because the Kaldheim template doesn't have seperate background or title/type bars. I've made adjustments to the `pt_layer` and `pinlines_layer` properties to support layers for vehicle cards. Most of the modifications I made were doable by just changing properties of the template! How easy is that? 
 
-## Template Class Map
-The last thing you need is a JSON file inside your plugin folder that tells Proxyshop how to load in your templates. This is the easy part, In your text editor, create a file called `template_map.json`, copy the following code:
+## Your Plugin Manifest
+The last thing you need is a JSON file inside your plugin folder that tells Proxyshop how to load in your templates. This is the easy part, in your plugin folder create a file called `manifest.json`, open that file in your favorite text editor and paste the following text, then fill it with the correct information:
 ```json
 {
     "normal": {
-        "Template Name": "TemplateClass",
-        "Another Name": "AnotherTemplateClass"
+        "Template Name": {
+            "class": "TemplateClass"
+            "file": "template-file-name.psd"
+            "id": "efjoi5mkj6DSRGeeGOOGLE-ID"
+        },
+        "Another Template Name": {
+            "class": "AnotherTemplateClass"
+            "file": "another-template-file-name.psd"
+            "id": "another_efjoi5mkj6DSRGeeGOOGLE-ID"
+        },
     }
 }
 ```
-* `normal` — This is the card type, in most cases you'll probably be making normal cards. Some cards have unique card types that Proxyshop needs to do extra lifting for, this first section maps these templates to the normal type. Other types include saga, planeswalker, mdfc-front, mdfc-back, transform-front, transform-back, leveler, mutate, adventure, etc. You can add another block after the last comma, and structure it the same way but replace this with a different card type and build in templates for that type.
-* `TemplateName` — The name of your template that will be displayed in the launcher and used in the config file, example: `Mystical Archive`
-* `TemplateClass` — The name of this template's class in your `templates.py` module, ex: `MysticalArchiveTemplate`
-
-## Update Manifest
-You may wish to integrate your plugin with the Proxyshop Updater feature so users can download new versions of your template files when they become available. In order to do this just create a file called `manifest.json` inside your plugin directory. The structure of this file should look something like this:
-```json
-{
-  "Normal": {
-    "Silvan Extended": {
-      "file": "extended.psd",
-      "id": "12qSjPe7W5obNWGz0H828rR8rSn9O2Kby"
-    }
-  },
-  "MDFC": {
-    "Silvan Extended Front": {
-      "file": "extended-mdfc-front.psd",
-      "id": "1ALesKmMQ_1icVr5gF4nsaVFsHsmdemar"
-    },
-    "Silvan Extended Back": {
-      "file": "extended-mdfc-back.psd",
-      "id": "1XTuL2i2eFXxIy1kuoagbX6m6xQVVRd0j"
-    }
-  }
-}
-```
-This is the SilvanMTG plugin manifest. As you can see the structure goes Card Type > Template Name > file: file-name.psd, id: google-drive-file-ID.
-Most plugin creators choose to host their PSD files on google drive because they can be rather large and Google Drive offers a good amount of space for free, and very low rates on additional storage. To grab the ID right click one of your PSD files, hit share, copy the long ID string in the middle of the link and paste it in the id field on your JSON.
+* `normal` — This is a section that represents a card type, and items in this block is a template that supports this type. Some cards have unique card types that Proxyshop needs to do extra lifting for, this first section maps these templates to the normal type which is what most people like to make templates for as it covers the most cards possible. Other types include saga, planeswalker, mdfc-front, mdfc-back, transform-front, transform-back, leveler, mutate, adventure, etc. You can add another block after the last comma, and structure it the same way but replace this with a different card type and build in templates for that type.
+* `Template Name` — The name of your template that will be displayed in the GUI, example: `Mystical Archive`
+* `class` — The name of this template's class in your `templates.py` module, ex: `MysticalArchiveTemplate`
+* `file` — The name of this template's PSD file in your plugin's `templates` folder, ex: `mystical-archive.psd`
+* `id` — The file ID of the PSD file hosted on Google Drive. This is optional, but required if you want other users to be able to update your template using the built in Updater. Upload your PSD file to Google Drive, then to grab the ID right click the file on Google Drive, hit share, copy the long ID string in the middle of the link and paste it in the "id" field in your manifest.
 
 ## Packaging Your Plugin
 Now that your plugin is complete, you can package your files in a zip and share it with others!
 Here's how to structure your zip file:
 ```
-/templates/CreatorName/
----------- my-template.psd
----------- my-other-template.psd
-/proxyshop/plugins/CreatorName/
----------- template_map.json
+/Proxyshop/plugins/CreatorName/
 ---------- templates.py
----------- manifest.json [OPTIONAL]
+---------- manifest.json
 ---------- README.txt [OPTIONAL]
+/Proxyshop/plugins/CreatorName/templates/
+---------- template-1.psd
+---------- template-2.psd
+---------- template-3.psd
 ```
+Alternatively, I recommend creating a Github repository that represents your plugin folder, have all the files in it EXCEPT the PSD files. Feel free to include an empty templates folder in that repository, but store the PSD files on your Google Drive so users can download your plugin and the updater will be able to grab the PSD files from Google Drive. This is preferred as Github does not like storing large files like PSD files.
+
 Feel free to include a readme explaining your templates, or any additional functionality you might build in!
 That's about it, look out for my Advanced User guide for building more advanced functionality :)
-Happy crafting!
+Happy crafting! Make sure to [join our discord](http://discord.gg/magicproxies) if you have any questions.
