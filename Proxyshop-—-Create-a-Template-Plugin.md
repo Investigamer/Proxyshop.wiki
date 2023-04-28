@@ -146,6 +146,15 @@ The last thing you need is a JSON file inside your plugin folder that tells Prox
 * `file` — The name of this template's PSD file in your plugin's `templates` folder, ex: `mystical-archive.psd`
 * `id` — The file ID of the PSD file hosted on Google Drive. This is optional, but required if you want other users to be able to update your template using the built in Updater. Upload your PSD file to Google Drive, then to grab the ID right click the file on Google Drive, hit share, copy the long ID string in the middle of the link and paste it in the "id" field in your manifest.
 
+## Adding Preview Images
+You may notice in the Proxyshop GUI there is a panel to the right that displays a preview image for each template you click on, to include preview images for your plugin's templates, follow these steps:
+* Render a card image using your template.
+* Open the image in Photoshop, go to Edit > Resize Image, set the width to 600 px, it will automatically adjust the height proportionally.
+* Once the image is resized, save the image according to the name of the TEMPLATE CLASS in your templates.py file. So if the image was rendered using the class `MyCoolTemplate`, name it `MyCoolTemplate.jpg`
+* Make sure to save it as a JPEG with the extension `jpg`. It MUST be this extension.
+* Repeat the above steps for all of your template classes.
+* Create a folder in your plugin named `img` and put these preview images in there. All done!
+
 ## Packaging Your Plugin
 Now that your plugin is complete, you can package your files in a zip and share it with others!
 Here's how to structure your zip file:
@@ -154,6 +163,9 @@ Here's how to structure your zip file:
 ---------- templates.py
 ---------- manifest.json
 ---------- README.txt [OPTIONAL]
+/Proxyshop/plugins/CreatorName/img/
+---------- MyCoolTemplate.jpg
+---------- AnotherCoolTemplate.jpg
 /Proxyshop/plugins/CreatorName/templates/
 ---------- template-1.psd
 ---------- template-2.psd
