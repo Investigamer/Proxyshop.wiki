@@ -15,13 +15,12 @@ Let's create the code for your template! In your text editor of choice, create a
 """
 <YOUR NAME> TEMPLATES
 """
-import os
+# Standard Library Imports
 from functools import cached_property
 
+# Proxyshop Imports
 import proxyshop.text_layers as text_classes
-from proxyshop.__console__ import console
 from proxyshop import templates as temp
-from proxyshop import format_text as ft
 from proxyshop.constants import con
 from proxyshop.settings import cfg
 import proxyshop.helpers as psd
@@ -29,7 +28,7 @@ import proxyshop.helpers as psd
 
 class <TemplateName> (temp.NormalTemplate):
     """
-     * Notes about my template here
+     * Notes about my template here.
      * Created by <YourName>
     """
     template_suffix = "<Suffix>"
@@ -73,7 +72,7 @@ class <TemplateName> (temp.NormalTemplate):
 * `<Suffix>` - The suffix that will be placed inside parenthesis at the end of cards rendered with this template, example: `Mystical Tutor (Mystical Archive).png`
 
 Lets talk about the structure of your code:
-* The code at the top of the file are your imports, you shouldn't need to edit this as I've included all the useful imports here. If you are an advanced user and want to build in your own module such as your own "helpers.py" script in your plugin folder, you can add your own imports here as well.
+* The code at the top of the file are your imports. If you are an advanced user and want to build in your own module such as your own "helpers.py" script in your plugin folder, you can add your own imports here as well. In a separate guide I'll talk about some of the useful imports included with Proxyshop that can help you supercharge custom templates.
 * `class TemplateName (SuperTemplate):` — This is your templates class name, ex: MysticalArchiveTemplate. In parenthesis is the super template. Your template can adopt the features of another template, in most cases this will be temp.NormalTemplate. If your PSD is structured identically to the NormalTemplate (normal.psd) you won't have to write any special code at all! If you are making a highly customized template with a lot of special code, you might instead use temp.BaseTemplate which only provides the most basic functionality, or temp.StarterTemplate which provides a little bit more functionality.
 * OPTIONAL: @property and @cached_property — This is the lifeblood of custom templates. Because of improvements to Proxyshop in version 1.2.0 most of the important customization can now be handled by simply changing a few properties. For example you can change a layer property if you want to use unconventional layer names, or you can change toggle properties like `is_legendary` to disable legendary crown functionality.
 * OPTIONAL: `__init__` — This method will execute before anything else in your template code (when the class initializes). You probably won't need this method, but a common use case is for overwriting user settings. For example if your template has a small text box and you want to **always** remove reminder text, you could add the line `cfg.remove_reminder = True`to this method before super is called. You could also overwrite global constants in the `con` object (more advanced).
