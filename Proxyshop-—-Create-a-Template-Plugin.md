@@ -19,11 +19,11 @@ Let's create the code for your template! In your text editor of choice, create a
 from functools import cached_property
 
 # Proxyshop Imports
-import proxyshop.text_layers as text_classes
-from proxyshop import templates as temp
-from proxyshop.constants import con
-from proxyshop.settings import cfg
-import proxyshop.helpers as psd
+import src.text_layers as text_classes
+from src.import templates as temp
+from src.constants import con
+from src.settings import cfg
+import src.helpers as psd
 
 
 class <TemplateName> (temp.NormalTemplate):
