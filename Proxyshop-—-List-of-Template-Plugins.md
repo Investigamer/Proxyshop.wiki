@@ -4,7 +4,13 @@
 ### Warpdandy
 * [Plugin Folder](https://github.com/myojin223/Proxyshopplugin) - [PSD Files](https://drive.google.com/drive/folders/19SA5HqUi3z_bfPPQNjhrPoQALpSxszR0)
 * **Templates**: Golden Age, Nickname (small, medium, large), Classic White Border, Mirror (Left Handed), Ninja Glitch, Ninja, Legends, Fullart Trix
-* Version supported: Latest
+* Version supported: 1.9.0+
+
+### Torres
+* [Plugin Folder](https://github.com/TorresVisual/proxyshop-plugin) - [PSD Files](https://drive.google.com/drive/folders/1X0hSzD4FhWyzGSMsOQCMEsIt2mCoedxP)
+* **Templates**: Ninja Fullart, Neon, Crystal, Borderless Ikoria, Stained Glass, Dragon, Signature Basic, Japanese Basic
+* Version Supported: 1.7.0+
+
 
 ### MAGRIM
 * [Plugin Folder](https://github.com/weissrafael/ProxyShopPlugins) - [PSD Files](https://drive.google.com/drive/folders/1yYFqs_X0ynCkTSMntutLh7wNrt0Ky9Cs)
@@ -19,7 +25,7 @@
 ### JohnPrime
 * [Plugin Folder](https://github.com/Engel666sk/JohnPrime-ProxyshopPlugin) - [PSD Files](https://drive.google.com/drive/folders/1L_uG3so5GxyM3CVpFHuZSYsOZOdF6n5W)
 * **Templates**: Womens Day Short, Borderless Transform, Borderless MDFC
-* Version supported: Latest
+* Version supported: v1.9.0+
 
 ### FelixVita
 * [Plugin Folder](https://github.com/HelixVita/FelixVita-Proxyshop-Plugins) - [PSD Files](https://drive.google.com/drive/folders/1EqmL85czp44qWXaSpmN-DSJk430ocMkN)
