@@ -6,7 +6,8 @@ If you are setting out to create a Photoshop template (PSD file) or have one of 
 
 Please note your template doesn't need to include features like Nyx borders, Companion elements, or even some basic elements like Legendary Crowns. For example, if you look at the Kaldheim template included with Proxyshop there are no Legendary Crown layers. Just make sure to name and structure your layers as similarly to this format as possible, we'll explain how to omit things like Legendary Crowns later.
 Another thing to keep in mind is Art Frame and Full Art Frame is the reference area that Proxyshop uses to size and frame the art for your card. Make sure these match the bounds of where your image should be placed. Under Text and Icons, you will also see "Textbox Reference", this is the references used to size and position the cards rule text. Make sure this fits inside the bounds of your rules text area. You also have "Expansion Reference", this is used to size and position the Expansion Symbol.
-## Your Template Script
+
+## Your Template Code
 Let's create the code for your template! In your text editor of choice, create a new file called `templates.py`. Copy the following code and paste it in:
 ```python
 """
@@ -74,6 +75,7 @@ Lets talk about the structure of your code:
 * OPTIONAL: `enable_frame_layers` — This method enables the layers that contain the imagery of the card frame, such as the pinlines, the twins (name and title boxes), and the background. If you don't include this function, it will just enable the layers according to your super template (NormalTemplate in this case). You only need this if your PSD is structured differently than your extended template and requires specialized code.
 * OPTIONAL: `basic_text_layers` — This method governs basic text layers such as name, type line, mana cost. You likely won't need to touch this unless you're an advanced user.
 * OPTIONAL: `rules_text_and_pt_layers` — This method governs rules text and PT text. Again, you likely won't need to touch this unless you're an advanced user.
+
 Lets take a look at one of my custom template classes as an example:
 ```python
 class KaldheimTemplate (NormalTemplate):
@@ -111,6 +113,7 @@ class KaldheimTemplate (NormalTemplate):
         return psd.getLayer(self.pinlines, con.layers.PINLINES_TEXTBOX)
 ```
 My Kaldheim template doesn't have legendary crowns, so `is_legendary` is disabled, it doesn't support Nyx backgrounds so `is_nyx` is disabled. The `background_layer` and `twins_layer` properties return none because the Kaldheim template doesn't have seperate background or title/type bars. I've made adjustments to the `pt_layer` and `pinlines_layer` properties to support layers for vehicle cards. Most of the modifications I made were doable by just changing properties of the template! How easy is that? 
+
 ## Your Plugin Manifest
 The last thing you need is a JSON file inside your plugin folder that tells Proxyshop how to load in your templates. This is the easy part, in your plugin folder create a file called `manifest.json`, open that file in your favorite text editor and paste the following text, then fill it with the correct information:
 ```json
@@ -134,6 +137,7 @@ The last thing you need is a JSON file inside your plugin folder that tells Prox
 * `class` — The name of this template's class in your `templates.py` module, ex: `MysticalArchiveTemplate`
 * `file` — The name of this template's PSD file in your plugin's `templates` folder, ex: `mystical-archive.psd`
 * `id` — The file ID of the PSD file hosted on Google Drive. This is optional, but required if you want other users to be able to update your template using the built in Updater. Upload your PSD file to Google Drive, then to grab the ID right click the file on Google Drive, hit share, copy the long ID string in the middle of the link and paste it in the "id" field in your manifest.
+
 ## Adding Preview Images
 You may notice in the Proxyshop GUI there is a panel to the right that displays a preview image for each template you click on, to include preview images for your plugin's templates, follow these steps:
 * Render a card image using your template.
@@ -142,6 +146,7 @@ You may notice in the Proxyshop GUI there is a panel to the right that displays 
 * Make sure to save it as a JPEG with the extension `jpg`. It MUST be this extension.
 * Repeat the above steps for all of your template classes.
 * Create a folder in your plugin named `img` and put these preview images in there. All done!
+
 ## Packaging Your Plugin
 Now that your plugin is complete, you can package your files in a zip and share it with others!
 Here's how to structure your zip file:
@@ -163,6 +168,7 @@ Here's how to structure your zip file:
 ┠───── template-2.psd
 ┗───── template-3.psd
 ```
+
 Alternatively, I recommend creating a Github repository that represents your plugin folder, have all the files in it EXCEPT the PSD files. Feel free to include an empty templates folder in that repository, but store the PSD files on your Google Drive so users can download your plugin and the updater will be able to grab the PSD files from Google Drive. This is preferred as Github does not like storing large files like PSD files.
 Feel free to include a readme explaining your templates, or any additional functionality you might build in!
 That's about it, look out for my Advanced User guide for building more advanced functionality :)
