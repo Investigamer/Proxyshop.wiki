@@ -22,17 +22,13 @@
 * **Templates**: Full Art Modular
 * Version supported: `v1.4.0`
 
-### JohnPrime
-* [Plugin Folder](https://github.com/Engel666sk/JohnPrime-ProxyshopPlugin) - [PSD Files](https://drive.google.com/drive/folders/1L_uG3so5GxyM3CVpFHuZSYsOZOdF6n5W)
-* **Templates**: Womens Day Short, Borderless Transform, Borderless MDFC
-* Version supported: `Latest`
-
 ### FelixVita
 * [Plugin Folder](https://github.com/HelixVita/FelixVita-Proxyshop-Plugins) - [PSD Files](https://drive.google.com/drive/folders/1EqmL85czp44qWXaSpmN-DSJk430ocMkN)
 * **Templates**: Ancient, Modern, Normal Plus, Miracle Plus, Invention Plus
 * Version supported: `v1.1.8`
 
 ### TrixAreForScoot
-* [All Files](https://drive.google.com/drive/folders/1LU0iASIpsP6eXYZVcpJLbaOyiSnAPweK)
+* [All Files](https://drive.google.com/drive/folders/1nG2eqR8-MDZCjDkkefQwg0MdDVNH_x23)
 * **Templates**: Sketch, DND, Minimalist, Pixel, Kaldheim
-* Version supported: `v1.1.9`
+* **NOTE**: Currently in beta, still being improved
+* Version supported: `v1.11.0`
