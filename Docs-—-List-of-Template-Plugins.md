@@ -7,7 +7,7 @@
 * Version supported: `^1.13.0`
 
 ### Torres
-* [Plugin Folder](https://github.com/TorresVisual/proxyshop-plugin) - [PSD Files](https://drive.google.com/drive/folders/1X0hSzD4FhWyzGSMsOQCMEsIt2mCoedxP)
+* [Plugin Folder](https://github.com/Investigamer/Proxyshop-Torres) - [PSD Files](https://drive.google.com/drive/folders/1X0hSzD4FhWyzGSMsOQCMEsIt2mCoedxP)
 * **Templates**: Ninja Fullart, Neon, Crystal, Borderless Ikoria, Stained Glass, Dragon, Signature Basic, Japanese Basic
 * Version Supported: `^1.13.0`
 
